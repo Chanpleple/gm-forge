@@ -1,0 +1,98 @@
+[
+  {
+    "id": "italian",
+    "name": "Italian Game",
+    "family": "Open Game",
+    "side": "white",
+    "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "c3", "Nf6"],
+    "idea": "White develops fast toward the f7 square, then plays c3 to build a classical center. A timeless starting point for learning open, principled chess."
+  },
+  {
+    "id": "ruy-lopez",
+    "name": "Ruy López (Spanish)",
+    "family": "Open Game",
+    "side": "white",
+    "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5"],
+    "idea": "The deepest opening in chess. Bb5 pressures the knight defending e5, fighting for a lasting spatial edge. Everything starts from here."
+  },
+  {
+    "id": "scotch",
+    "name": "Scotch Game",
+    "family": "Open Game",
+    "side": "white",
+    "moves": ["e4", "e5", "Nf3", "Nc6", "d4"],
+    "idea": "A direct challenge to the center on move three. White tears open the position immediately instead of maneuvering — sharp and easy to remember."
+  },
+  {
+    "id": "najdorf",
+    "name": "Sicilian Najdorf",
+    "family": "Sicilian Defense",
+    "side": "black",
+    "moves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6"],
+    "idea": "Black's most ambitious weapon against 1.e4. a6 controls b5 and prepares expansion; play is sharp and double-edged. Fischer's favorite."
+  },
+  {
+    "id": "dragon",
+    "name": "Sicilian Dragon",
+    "family": "Sicilian Defense",
+    "side": "black",
+    "moves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nc6", "Nc3", "g6"],
+    "idea": "Black fianchettos the bishop to g7, aiming it down the long diagonal. Racing games follow, where both sides play for attack."
+  },
+  {
+    "id": "french-advance",
+    "name": "French Advance",
+    "family": "French Defense",
+    "side": "white",
+    "moves": ["e4", "e6", "d4", "d5", "e5", "c5", "c3", "Nc6", "Nf3"],
+    "idea": "White claims more space with a pawn chain. The classic plan is to press on the queenside while Black attacks the base at d4."
+  },
+  {
+    "id": "caro-advance",
+    "name": "Caro-Kann Advance",
+    "family": "Caro-Kann Defense",
+    "side": "white",
+    "moves": ["e4", "c6", "d4", "d5", "e5", "Bf6"],
+    "idea": "A solid space gain against the Caro-Kann. Black's unusual Bf6 puts the bishop on an active square before playing ...Bf5 or ...Bg4 ideas."
+  },
+  {
+    "id": "qgd",
+    "name": "Queen's Gambit Declined",
+    "family": "Queen's Gambit",
+    "side": "white",
+    "moves": ["d4", "d5", "c4", "e6", "Nc3", "Nf6", "Nf3", "Be7"],
+    "idea": "The rock-solid classical defense to 1.d4. White builds a strong pawn center and plays patiently; Black holds the position together with precise piece play."
+  },
+  {
+    "id": "slav",
+    "name": "Slav Defense",
+    "family": "Queen's Gambit",
+    "side": "black",
+    "moves": ["d4", "d5", "c4", "c6", "Nf3", "Nf6"],
+    "idea": "Black supports the d5 pawn with c6 instead of e6, keeping the light-squared bishop free. Solid, flexible, and popular at the highest level."
+  },
+  {
+    "id": "kid",
+    "name": "King's Indian Defense",
+    "family": "Hypermodern",
+    "side": "black",
+    "moves": ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7", "e4", "d6"],
+    "idea": "Black concedes the center, then attacks it with ...c5 and ...e5 while launching a kingside pawn storm. The classic chess-fighting opening."
+  },
+  {
+    "id": "english-reversed",
+    "name": "English / Reversed Sicilian",
+    "family": "Flank Opening",
+    "side": "white",
+    "moves": ["c4", "e5", "Nc3", "Nf6", "Nf3", "Nc6", "g3"],
+    "idea": "1.c4 from White — the Sicilian played one tempo up. White mirrors Sicilian structures with an extra move in hand."
+  },
+  {
+    "id": "scandinavian",
+    "name": "Scandinavian Defense",
+    "family": "Flank Opening",
+    "side": "black",
+    "moves": ["e4", "d5", "exd5", "Qxd5", "Nc3", "Qa5"],
+    "idea": "Black forces the issue immediately with 1...d5. The queen gets developed early and retreats to a5 — simple, sturdy, and annoying to face."
+  }
+]

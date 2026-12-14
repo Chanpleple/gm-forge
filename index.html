@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GM Forge — train to play chess unbelievably good</title>
+<meta name="description" content="A free, private chess trainer: play the engine, solve tactics puzzles, study openings, analyze games.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="logo" title="GM Forge"><span class="logo-knight">♞</span> GM&nbsp;Forge</div>
+  <nav id="mainnav" aria-label="Sections">
+    <button class="navbtn active" data-tab="play">Play</button>
+    <button class="navbtn" data-tab="puzzles">Puzzles</button>
+    <button class="navbtn" data-tab="analysis">Analysis</button>
+    <button class="navbtn" data-tab="openings">Openings</button>
+    <button class="navbtn" data-tab="stats">Stats</button>
+  </nav>
+</header>
+
+<div id="engine-banner" class="banner hidden"></div>
+
+<main>
+
+<!-- ============ PLAY ============ -->
+<section id="tab-play" class="tab active">
+  <div class="board-col">
+    <div id="play-board" class="board"></div>
+  </div>
+  <aside class="side-col">
+    <div class="card">
+      <h2>New game</h2>
+      <div class="row">
+        <label for="play-color">You play</label>
+        <select id="play-color">
+          <option value="w" selected>White</option>
+          <option value="b">Black</option>
+          <option value="r">Random</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="play-level">Opponent</label>
+        <select id="play-level"></select>
+      </div>
+      <div class="btnrow">
+        <button id="play-new" class="btn primary">New game</button>
+        <button id="play-undo" class="btn" title="Take back your last move">Undo</button>
+        <button id="play-flip" class="btn" title="Flip board">Flip</button>
+      </div>
+      <div class="btnrow">
+        <button id="play-hint" class="btn ghost">Hint</button>
+        <button id="play-resign" class="btn ghost">Resign</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Game</h2>
+      <div id="play-status" class="status">Press <strong>New game</strong> to start.</div>
+      <div id="play-moves" class="moves" aria-label="Move list"></div>
+      <div class="btnrow">
+        <a class="btn primary" href="https://lichess.org/?ref=gmforge" target="_blank" rel="noopener">Play online on Lichess ↗</a>
+      </div>
+      <p class="hint-text">Real online rounds need a server — this trainer keeps everything private on your machine. Lichess is one click away.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ PUZZLES ============ -->
+<section id="tab-puzzles" class="tab">
+  <div class="board-col">
+    <div id="puz-board" class="board"></div>
+  </div>
+  <aside class="side-col">
+    <div class="card">
+      <h2>Puzzle trainer</h2>
+      <div id="puz-info" class="status">Loading the daily puzzle…</div>
+      <div id="puz-status" class="status"></div>
+      <div class="btnrow">
+        <button id="puz-next" class="btn primary">Next puzzle</button>
+        <button id="puz-skip" class="btn ghost">Show solution</button>
+      </div>
+      <div class="btnrow">
+        <button id="puz-daily" class="btn ghost">Today's daily</button>
+        <button id="puz-archive" class="btn ghost">Practice archive</button>
+      </div>
+      <p class="hint-text">Daily puzzles come live from Lichess. A scheduled job adds each day's puzzle to the archive, so practice grows over time.</p>
+    </div>
+    <div class="card">
+      <h2>Streak</h2>
+      <div class="statgrid">
+        <div class="stat"><span id="puz-streak">0</span><label>current streak</label></div>
+        <div class="stat"><span id="puz-best">0</span><label>best streak</label></div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ ANALYSIS ============ -->
+<section id="tab-analysis" class="tab">
+  <div class="board-col">
+    <div class="board-with-bar">
+      <div id="ana-eval" class="evalbar" title="Evaluation bar"><div id="ana-eval-fill" class="eval-fill"></div></div>
+      <div id="ana-board" class="board"></div>
+    </div>
+  </div>
+  <aside class="side-col">
+    <div class="card">
+      <h2>Analyze</h2>
+      <div class="row">
+        <label for="ana-input">FEN or PGN</label>
+        <textarea id="ana-input" rows="4" spellcheck="false" placeholder="Paste a FEN or a full game PGN…"></textarea>
+      </div>
+      <div class="btnrow">
+        <button id="ana-load" class="btn primary">Load position</button>
+        <button id="ana-startpos" class="btn ghost">Use start position</button>
+      </div>
+      <div class="btnrow navrow">
+        <button id="ana-first" class="btn ghost" title="First position (←)">⏮</button>
+        <button id="ana-prev" class="btn ghost" title="Previous (←)">◀</button>
+        <button id="ana-next" class="btn ghost" title="Next (→)">▶</button>
+        <button id="ana-last" class="btn ghost" title="Last position (→)">⏭</button>
+      </div>
+      <div class="btnrow">
+        <button id="ana-analyze" class="btn primary">Analyze position</button>
+      </div>
+      <div id="ana-eval-text" class="status">Engine eval appears here.</div>
+      <div id="ana-line" class="line-text"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ OPENINGS ============ -->
+<section id="tab-openings" class="tab">
+  <div class="board-col">
+    <div id="op-board" class="board"></div>
+  </div>
+  <aside class="side-col">
+    <div class="card">
+      <h2>Openings</h2>
+      <div class="row">
+        <label for="op-search">Search</label>
+        <input id="op-search" type="search" placeholder="e.g. Sicilian, Queen's Gambit…">
+      </div>
+      <div id="op-list" class="op-list"></div>
+    </div>
+    <div class="card" id="op-detail" hidden>
+      <h2 id="op-title">Opening</h2>
+      <p id="op-idea" class="idea-text"></p>
+      <div id="op-movelist" class="moves chips"></div>
+      <div class="btnrow">
+        <button id="op-prev" class="btn ghost" title="Previous">◀</button>
+        <button id="op-next" class="btn ghost" title="Next">▶</button>
+        <button id="op-train" class="btn primary">Practice this line</button>
+        <button id="op-stoptrain" class="btn ghost" hidden>Exit practice</button>
+      </div>
+      <div id="op-status" class="status"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ STATS ============ -->
+<section id="tab-stats" class="tab">
+  <div class="stats-wrap">
+    <div class="card">
+      <h2>Your progress</h2>
+      <div id="stats-content"></div>
+      <div class="btnrow">
+        <button id="reset-stats" class="btn ghost danger">Reset all stats</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="foot">
+  <span>GM Forge — built for one goal: you getting stronger.</span>
+  <span class="foot-links">
+    <a href="https://lichess.org/?ref=gmforge" target="_blank" rel="noopener">Lichess</a> ·
+    <a href="https://github.com/Chanpleple/gm-forge" target="_blank" rel="noopener">Source</a> ·
+    <span class="muted">chess.js + Stockfish 10</span>
+  </span>
+</footer>
+
+</body>
+</html>

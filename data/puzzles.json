@@ -1,0 +1,21 @@
+[
+  {
+    "id": "Kg8Cv",
+    "rating": 1939,
+    "themes": [
+      "endgame",
+      "crushing",
+      "capturingDefender",
+      "short"
+    ],
+    "fen": "8/1rpQ2pk/4p2p/p2bP3/2p2P2/2N3Pq/P2R3P/6K1 w - - 0 1",
+    "solution": [
+      "d2d5",
+      "c7c6",
+      "d7b7"
+    ],
+    "initialPly": 67,
+    "lastMove": "a6a5",
+    "added": "2026-12-14"
+  }
+]
