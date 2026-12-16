@@ -17,5 +17,30 @@
     "initialPly": 67,
     "lastMove": "a6a5",
     "added": "2026-12-14"
+  },
+  {
+    "id": "ibEyB",
+    "rating": 2045,
+    "themes": [
+      "exposedKing",
+      "middlegame",
+      "attraction",
+      "long",
+      "mateIn3",
+      "sacrifice",
+      "kingsideAttack",
+      "pin"
+    ],
+    "fen": "rnb1k2r/1p3pp1/p4n2/3p4/3NP3/1P4q1/PB1NPRB1/R2Q2K1 b kq - 1 1",
+    "solution": [
+      "f6g4",
+      "f2f3",
+      "h8h1",
+      "g1h1",
+      "g3h2"
+    ],
+    "initialPly": 28,
+    "lastMove": "f1f2",
+    "added": "2026-12-16"
   }
 ]
