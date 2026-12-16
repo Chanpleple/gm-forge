@@ -42,5 +42,29 @@
     "initialPly": 28,
     "lastMove": "f1f2",
     "added": "2026-12-16"
+  },
+  {
+    "id": "SZo2r",
+    "rating": 1994,
+    "themes": [
+      "exposedKing",
+      "endgame",
+      "fork",
+      "long",
+      "discoveredAttack",
+      "discoveredCheck",
+      "crushing"
+    ],
+    "fen": "2k2N2/3n2p1/1p5p/3Q4/P1P3P1/7P/5P1R/2q1n2K b - - 0 1",
+    "solution": [
+      "e1d3",
+      "h1g2",
+      "d3f4",
+      "g2g3",
+      "f4d5"
+    ],
+    "initialPly": 78,
+    "lastMove": "e6f8",
+    "added": "2026-12-16"
   }
 ]
