@@ -66,5 +66,28 @@
     "initialPly": 78,
     "lastMove": "e6f8",
     "added": "2026-12-16"
+  },
+  {
+    "id": "qk5tG",
+    "rating": 1825,
+    "themes": [
+      "exposedKing",
+      "deflection",
+      "endgame",
+      "master",
+      "long",
+      "mateIn3"
+    ],
+    "fen": "8/B3bK2/5p1k/6r1/6R1/p7/6p1/8 w - - 1 1",
+    "solution": [
+      "g4h4",
+      "g5h5",
+      "a7e3",
+      "h6h7",
+      "h4h5"
+    ],
+    "initialPly": 109,
+    "lastMove": "e5g5",
+    "added": "2026-12-17"
   }
 ]
