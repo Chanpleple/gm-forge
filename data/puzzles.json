@@ -89,5 +89,28 @@
     "initialPly": 109,
     "lastMove": "e5g5",
     "added": "2026-12-17"
+  },
+  {
+    "id": "m2UGt",
+    "rating": 1992,
+    "themes": [
+      "deflection",
+      "endgame",
+      "collinearMove",
+      "long",
+      "mateIn3",
+      "sacrifice"
+    ],
+    "fen": "2kr3r/ppp4R/1q2p3/8/8/1P1Q2p1/P1P3P1/3R3K w - - 1 1",
+    "solution": [
+      "d3d7",
+      "d8d7",
+      "h7h8",
+      "d7d8",
+      "d1d8"
+    ],
+    "initialPly": 59,
+    "lastMove": "g8d8",
+    "added": "2026-12-18"
   }
 ]
